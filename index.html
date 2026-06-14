@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>PAPILLON P20.2 | Evidence Auto-Capture Harness Patch</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+<style>
+:root{--bg:#030208;--card:#100b18;--card2:#171024;--line:#312342;--text:#f7edff;--muted:#aa9bb9;--gold:#f2c76b;--green:#83f5ba;--red:#ff7f9a;--orange:#ffbf7a;--blue:#8ec5ff;--violet:#d6a7ff;--shadow:rgba(0,0,0,.35)}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#211234 0,#07040d 44%,#020104 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:12px;}
+.wrap{max-width:1180px;margin:0 auto}.hero{border:1px solid var(--line);background:linear-gradient(180deg,#1b1029,#08050d);border-radius:24px;padding:16px;box-shadow:0 16px 50px var(--shadow)}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:900}.title{font-size:27px;line-height:1.02;margin:7px 0 5px;font-weight:950;letter-spacing:.04em;text-transform:uppercase}.sub{font-size:13px;color:var(--muted);line-height:1.45}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:12px}.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}.quad{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}.card{border:1px solid var(--line);background:rgba(16,11,24,.92);border-radius:18px;padding:14px;box-shadow:0 12px 35px rgba(0,0,0,.22)}.card.gold{border-color:rgba(242,199,107,.35);background:rgba(242,199,107,.06)}.card.ok{border-color:rgba(131,245,186,.32);background:rgba(131,245,186,.055)}.card.warn{border-color:rgba(255,191,122,.35);background:rgba(255,191,122,.06)}.card.danger{border-color:rgba(255,127,154,.34);background:rgba(255,127,154,.055)}.card.mem{border-color:rgba(214,167,255,.35);background:rgba(214,167,255,.055)}
+.shadowState{font-size:25px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-top:4px}.price{font-family:Consolas,"SFMono-Regular",monospace;font-size:31px;font-weight:950;margin:7px 0;color:#fff}.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.075);padding:8px 0}.lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.val{font-family:Consolas,"SFMono-Regular",monospace;font-size:12px;color:#fff;text-align:right}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 4px 0 0}.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}.blue{color:var(--blue)}.violet{color:var(--violet)}.goldtxt{color:var(--gold)}button{border:1px solid var(--line);background:#1b1228;color:var(--text);border-radius:14px;padding:10px 12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:4px 4px 0 0}.log{max-height:315px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.45}.log div{border-top:1px solid rgba(255,255,255,.075);padding:7px 0}.metric{font-family:Consolas,"SFMono-Regular",monospace;font-size:25px;font-weight:950;color:#fff;margin:5px 0}.tiny{font-size:11px;color:var(--muted);line-height:1.35}.bar{height:10px;border-radius:999px;background:#21162f;overflow:hidden;border:1px solid rgba(255,255,255,.08)}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--gold));transition:width .35s}.mono{font-family:Consolas,"SFMono-Regular",monospace}.badge{font-family:Consolas,"SFMono-Regular",monospace;font-size:14px;font-weight:950;color:#fff;margin:3px 0 0}.eventList{max-height:240px;overflow:auto}.eventItem{border-top:1px solid rgba(255,255,255,.075);padding:8px 0}.eventSide{font-weight:950;color:#fff}.footer{margin:14px 0 30px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:880px){.grid,.tri,.quad{grid-template-columns:1fr}.title{font-size:22px}.shadowState{font-size:20px}.price{font-size:27px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">PAPILLON P20.2 · EVIDENCE AUTO-CAPTURE PATCH · NO COMMAND</div>
+    <div class="title">Evidence Auto-Capture Harness Patch</div>
+    <div class="sub">This patched build strengthens the P18 paper-forward harness with session scoring, checkpoints, evidence-bundle export, and review-readiness monitoring. It remains paper/shadow only: no entry, side, money, profit, or certainty language.</div>
+    <div style="margin-top:10px"><span class="pill red">NO ENTRY COMMAND</span><span class="pill red">NO LONG / SHORT COMMAND</span><span class="pill">NO MONEY VALUES</span><span class="pill violet">MEMORY LOG ENABLED</span><span class="pill blue">PAPER FORWARD ONLY</span><span class="pill goldtxt">P20.2 CAPTURE PATCH</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card gold">
+      <div class="lbl">Current Shadow State</div>
+      <div id="shadowState" class="shadowState">BOOTING MEMORY</div>
+      <div id="price" class="price">—</div>
+      <div class="bar"><div id="missionFill" class="fill"></div></div>
+      <div class="row"><div class="lbl">Mission Shadow Credit Today</div><div id="dayCredit" class="val">0t / 1500t</div></div>
+      <div class="row"><div class="lbl">Rolling 24h Shadow Credit</div><div id="rollingCredit" class="val">0t / 1500t</div></div>
+      <div><button id="syncBtn">Sync Feed</button><button id="exportBtn">Export Evidence</button><button id="exportCandlesBtn">Export Candles</button><button id="bundleBtn">Export Evidence Bundle</button><button id="checkpointBtn">Mark Checkpoint</button></div>
+    </div>
+    <div class="card danger">
+      <div class="lbl">Command Lock</div>
+      <div class="shadowState red" style="font-size:20px">LIVE COMMAND DENIED</div>
+      <p class="sub">P18 is allowed to record and display shadow posture. It is not allowed to tell you to buy, sell, enter, long, short, or expect profit.</p>
+      <div class="row"><div class="lbl">Feed Source</div><div id="source" class="val">—</div></div>
+      <div class="row"><div class="lbl">Feed Status</div><div id="status" class="val">initialising</div></div>
+      <div class="row"><div class="lbl">Last Live Message</div><div id="lastLive" class="val">—</div></div>
+      <div class="row"><div class="lbl">Stale Guard</div><div id="stale" class="val">ARMED</div></div>
+      <div><button id="clearBtn">Clear Candles</button><button id="clearLogBtn">Clear Log</button></div>
+    </div>
+  </div>
+
+  <div class="quad">
+    <div class="card gold"><div class="lbl">Evidence Capture Score</div><div id="captureScore" class="metric">0%</div><p id="captureText" class="tiny">Session not yet scored.</p></div>
+    <div class="card ok"><div class="lbl">1m Candles</div><div id="candles" class="metric">0</div><p class="tiny">Minimum readiness: 1,600. Recommended memory: 4,320.</p></div>
+    <div class="card ok"><div class="lbl">Paper Wings Today</div><div id="wingCount" class="metric">0</div><p class="tiny">Completed non-overlap 79m observed wings. Not predictive entries.</p></div>
+    <div class="card warn"><div class="lbl">Mirror / Chaos</div><div id="riskState" class="metric">—</div><p id="riskText" class="tiny">Waiting for field anatomy.</p></div>
+    <div class="card mem"><div class="lbl">Memory Log</div><div id="logCount" class="metric">0</div><p id="reviewReady" class="tiny">Waiting for evidence.</p></div>
+  </div>
+
+  <div class="tri">
+    <div class="card">
+      <div class="lbl">Operational Day</div>
+      <div id="opDay" class="badge">—</div>
+      <div class="row"><div class="lbl">MYT Time</div><div id="mytNow" class="val">—</div></div>
+      <div class="row"><div class="lbl">Minutes From 08:00</div><div id="opMinute" class="val">—</div></div>
+      <div class="row"><div class="lbl">First Wing</div><div id="firstWing" class="val">—</div></div>
+      <div class="row"><div class="lbl">Second Wing</div><div id="secondWing" class="val">—</div></div>
+    </div>
+    <div class="card warn">
+      <div class="lbl">Poison Warnings</div>
+      <div id="poisonState" class="badge orange">WAITING</div>
+      <div class="row"><div class="lbl">Mirror Count Today</div><div id="mirrorCount" class="val">0</div></div>
+      <div class="row"><div class="lbl">Chaos Count Today</div><div id="chaosCount" class="val">0</div></div>
+      <div class="row"><div class="lbl">Residual Snapback</div><div id="residualPoison" class="val">—</div></div>
+    </div>
+    <div class="card mem">
+      <div class="lbl">Memory Keys</div>
+      <div class="tiny mono">PAPILLON_P17_CANDLE_MEMORY_V1</div>
+      <div class="tiny mono">PAPILLON_P18_SHADOW_MEMORY_LOG_V1</div>
+      <div class="tiny mono">PAPILLON_P18_PAPER_STATE_V1</div>
+      <p class="tiny">Export Evidence saves memory log, state, wings, and latest candle count as a JSON review file.</p><div class="row"><div class="lbl">Session Age</div><div id="sessionAge" class="val">—</div></div><div class="row"><div class="lbl">Export Due</div><div id="exportDue" class="val">—</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="margin-top:12px"><div class="lbl">Latest Paper Wing Events</div><div id="wingList" class="eventList"></div></div>
+    <div class="card" style="margin-top:12px"><div class="lbl">Structured Memory Log Preview</div><div id="memoryLog" class="log"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><div class="lbl">Live Feed Log</div><div id="feedLog" class="log"></div></div>
+  <div class="footer">P20.2 is a paper-forward evidence-capture patch. It remains intentionally caged: field posture only, no execution oracle. Export the evidence bundle or P18 evidence log for P19 review.</div>
+</div>
+<script>
+const TICK=0.0000001, KEY='PAPILLON_P17_CANDLE_MEMORY_V1', LOGKEY='PAPILLON_P18_SHADOW_MEMORY_LOG_V1', STATEKEY='PAPILLON_P18_PAPER_STATE_V1', SESSIONKEY='PAPILLON_P20_2_CAPTURE_SESSION_V1';
+const CAP=4320, LOGCAP=1000, WING_MIN=79, WING_TICKS=350, CHAOS_TICKS=1200, MIRROR_TICKS=350, MISSION=1500, CREDIT_CAP=600, STALE_MS=25000;
+let candles=[], candleMap=new Map(), priceStream=[], wsA=null, wsB=null, lastLive=0, source='—', bingxTries=0, binanceTries=0, cycle=0, memoryLog=[], shadowState='BOOTING MEMORY', prevShadowState=null, lastWingIds=new Set(), captureSession=null;
+const E=id=>document.getElementById(id); const fmt=p=>Number(p).toFixed(8); const minuteKey=t=>Math.floor(t/60000)*60000;
+function pad(n){return String(n).padStart(2,'0')}
+function partsMYT(ts=Date.now()){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date(ts)); const o={}; parts.forEach(p=>{if(p.type!=='literal')o[p.type]=p.value}); return {y:+o.year,m:+o.month,d:+o.day,h:+o.hour,mi:+o.minute,s:+o.second,stamp:`${o.day}/${o.month}/${o.year} ${o.hour}:${o.minute}:${o.second}`}}
+function opInfo(ts=Date.now()){const p=partsMYT(ts); let y=p.y,m=p.m,d=p.d; if(p.h<8){const prev=new Date(Date.UTC(y,m-1,d)-86400000); y=prev.getUTCFullYear();m=prev.getUTCMonth()+1;d=prev.getUTCDate();} const key=`${y}-${pad(m)}-${pad(d)}`; const minute=(p.h>=8?(p.h-8)*60+p.mi:(p.h+16)*60+p.mi); return {key,minute,myt:p.stamp,h:p.h,mi:p.mi};}
+function mytStamp(ts=Date.now()){return partsMYT(ts).stamp}
+function saveMemoryLog(){try{localStorage.setItem(LOGKEY,JSON.stringify({version:'P18',savedAt:Date.now(),records:memoryLog.slice(-LOGCAP)}));}catch(e){}}
+function restoreMemoryLog(){try{const raw=localStorage.getItem(LOGKEY); if(!raw)return; const data=JSON.parse(raw); if(data&&Array.isArray(data.records))memoryLog=data.records.slice(-LOGCAP);}catch(e){} renderMemoryLog();}
+function initCaptureSession(){
+  try{const raw=localStorage.getItem(SESSIONKEY); if(raw){captureSession=JSON.parse(raw);}}
+  catch(e){}
+  if(!captureSession||!captureSession.id){captureSession={id:'P20.2-'+Date.now()+'-'+Math.random().toString(16).slice(2,8),startedAt:Date.now(),lastCheckpoint:0,lastBundleExport:0,checkpoints:0}; saveCaptureSession();}
+}
+function saveCaptureSession(){try{localStorage.setItem(SESSIONKEY,JSON.stringify(captureSession));}catch(e){}}
+function countKind(kind){return memoryLog.filter(r=>r.kind===kind).length;}
+function captureQuality(){
+  const now=Date.now(), started=(captureSession&&captureSession.startedAt)||now;
+  const ageMin=Math.max(0,Math.round((now-started)/60000));
+  const snapshots=countKind('MISSION_SNAPSHOT'), wings=countKind('WING_EVENT'), feed=countKind('FEED')+countKind('BOOTSTRAP'), states=countKind('SHADOW_STATE'), poison=countKind('POISON_WARNING');
+  let pts=0, notes=[];
+  if(candles.length>=1600){pts+=25; notes.push('memory ready')} else notes.push('needs 1600 candles');
+  if(ageMin>=60){pts+=20; notes.push('60m+ session')} else if(ageMin>=20){pts+=10; notes.push('20m+ session')} else notes.push('short session');
+  if(snapshots>=10){pts+=20; notes.push('snapshots rich')} else if(snapshots>=3){pts+=10; notes.push('snapshots partial')} else notes.push('needs snapshots');
+  if(feed>=3){pts+=10; notes.push('feed lifecycle logged')} else notes.push('feed sparse');
+  if(states>=1){pts+=10; notes.push('state transitions logged')} else notes.push('no state transition yet');
+  if(wings>=1){pts+=10; notes.push('wing evidence logged')} else notes.push('no wing yet');
+  if(poison>=1){pts+=5; notes.push('poison warnings logged')} else notes.push('poison quiet');
+  return {score:Math.min(100,pts), ageMin, snapshots, wings, feed, states, poison, notes};
+}
+function renderCaptureQuality(){
+  if(!captureSession) return;
+  const q=captureQuality();
+  const dueMin=Math.max(0,30-Math.floor((Date.now()-(captureSession.lastBundleExport||captureSession.startedAt))/60000));
+  if(E('captureScore')){E('captureScore').textContent=q.score+'%'; E('captureScore').className='metric '+(q.score>=70?'green':q.score>=40?'orange':'red');}
+  if(E('captureText'))E('captureText').textContent=q.notes.slice(0,4).join(' · ');
+  if(E('sessionAge'))E('sessionAge').textContent=q.ageMin+'m';
+  if(E('exportDue'))E('exportDue').textContent=dueMin<=0?'EXPORT NOW':dueMin+'m';
+}
+function markCheckpoint(reason='manual checkpoint'){
+  if(!captureSession)initCaptureSession(); captureSession.lastCheckpoint=Date.now(); captureSession.checkpoints=(captureSession.checkpoints||0)+1; saveCaptureSession();
+  record('EVIDENCE_CHECKPOINT','info',reason,{session:captureSession.id,quality:captureQuality()});
+}
+
+function record(kind,severity,title,detail={}){const px=priceStream.length?priceStream[priceStream.length-1].px:null; const op=opInfo(); const rec={id:'P18-'+Date.now()+'-'+Math.random().toString(16).slice(2,7),ts:Date.now(),myt:mytStamp(),opDay:op.key,opMinute:op.minute,kind,severity,title,detail,source,candleCount:candles.length,lastLive,price:px,shadowState}; memoryLog.push(rec); if(memoryLog.length>LOGCAP)memoryLog=memoryLog.slice(-LOGCAP); saveMemoryLog(); renderMemoryLog();}
+function uiFeed(msg,cls=''){const ts=new Date().toLocaleTimeString(); const d=document.createElement('div'); d.className=cls; d.innerHTML='<b>'+ts+'</b> · '+msg; E('feedLog').prepend(d); while(E('feedLog').children.length>80)E('feedLog').lastChild.remove();}
+function log(msg,cls='',kind='FEED',severity='info',detail={}){uiFeed(msg,cls); record(kind,severity,msg,detail);}
+function setStatus(s){E('status').textContent=s} function setSource(s){source=s; E('source').textContent=s}
+function renderMemoryLog(){E('logCount').textContent=String(memoryLog.length); E('memoryLog').innerHTML=''; memoryLog.slice(-90).reverse().forEach(r=>{const d=document.createElement('div'); const cls=r.severity==='danger'?'red':r.severity==='warning'?'orange':'green'; d.innerHTML='<b>'+r.myt+'</b> · <span class="'+cls+'">'+r.kind+'</span> · '+r.title+'<br><span class="tiny">state '+(r.shadowState||'—')+' · candles '+r.candleCount+' · op '+(r.opDay||'—')+'</span>'; E('memoryLog').appendChild(d);});}
+function compactCandle(c){return [c.t,c.o,c.h,c.l,c.c,c.source||'live']}
+function expandCandle(a){return {t:+a[0],o:+a[1],h:+a[2],l:+a[3],c:+a[4],source:a[5]||'stored'}}
+function persist(force=true){try{const data={version:'P18',savedAt:Date.now(),lastLive,source,candles:candles.slice(-CAP).map(compactCandle),priceStream:priceStream.slice(-1200)}; localStorage.setItem(KEY,JSON.stringify(data)); if(force)updateAll();}catch(e){record('CANDLE_MEMORY','warning','localStorage candle persist failed',{error:String(e)})}}
+function restore(){try{const raw=localStorage.getItem(KEY); if(!raw)return false; const data=JSON.parse(raw); if(!data||!Array.isArray(data.candles)||!data.candles.length)return false; const maxAge=18*3600000; if(Date.now()-(data.savedAt||0)>maxAge){record('CANDLE_MEMORY','warning','stored candle memory old; live bootstrap preferred',{ageMs:Date.now()-(data.savedAt||0)});}
+ candles=[]; candleMap.clear(); for(const a of data.candles){const c=expandCandle(a); if(c.c>0){candles.push(c); candleMap.set(c.t,c)}} candles.sort((a,b)=>a.t-b.t); priceStream=Array.isArray(data.priceStream)?data.priceStream.slice(-1200):[]; lastLive=data.lastLive||0; setSource(data.source||'stored'); if(candles.length)E('price').textContent=fmt(candles[candles.length-1].c); record('CANDLE_MEMORY','info','restored candle memory',{candles:candles.length}); updateAll(); return true;}catch(e){record('CANDLE_MEMORY','warning','restore failed',{error:String(e)}); return false}}
+function updateCurrentCandle(px,t=Date.now()){const k=minuteKey(t); let c=candleMap.get(k); if(!c){c={t:k,o:px,h:px,l:px,c:px,source:'live'}; candleMap.set(k,c); candles.push(c); candles.sort((a,b)=>a.t-b.t); if(candles.length>CAP){let removed=0; while(candles.length>CAP){const old=candles.shift(); candleMap.delete(old.t); removed++;} record('CANDLE_MEMORY','info','candle memory pruned',{removed,cap:CAP});}} else {c.h=Math.max(c.h,px); c.l=Math.min(c.l,px); c.c=px; c.source='live'}}
+function pushPrice(px){px=parseFloat(px); if(!(px>0))return; lastLive=Date.now(); priceStream.push({t:lastLive,px}); if(priceStream.length>1200)priceStream.shift(); updateCurrentCandle(px,lastLive); E('price').textContent=fmt(px); updateAll(); persist(false);}
+async function gunzip(ab){if(typeof ab==='string')return ab; try{if(window.DecompressionStream){let s=new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip')); return new TextDecoder().decode(await new Response(s).arrayBuffer())}}catch(e){} try{if(window.pako)return pako.inflate(new Uint8Array(ab),{to:'string'})}catch(e){} try{if(window.pako)return pako.ungzip(new Uint8Array(ab),{to:'string'})}catch(e){} try{return new TextDecoder().decode(ab)}catch(e){} return null}
+function closeSockets(){try{if(wsA)wsA.close()}catch(e){} try{if(wsB)wsB.close()}catch(e){} wsA=null; wsB=null}
+function rebuildFromKlines(data){candles=[]; candleMap.clear(); priceStream=[]; for(const c of data){let t=+c[0], o=+c[1], h=+c[2], l=+c[3], cl=+c[4]; if(!(cl>0))continue; let k=minuteKey(t); let obj={t:k,o,h,l,c:cl,source:'bootstrap'}; candleMap.set(k,obj); candles.push(obj); priceStream.push({t:k+59000,px:cl})} candles.sort((a,b)=>a.t-b.t); priceStream=priceStream.slice(-1200); if(candles.length){E('price').textContent=fmt(candles[candles.length-1].c); record('BOOTSTRAP','info','bootstrap loaded candles',{candles:candles.length})} persist(true)}
+async function bootstrap(){try{setStatus('loading Binance 1m bootstrap…'); record('BOOTSTRAP','info','Binance REST bootstrap requested'); let r=await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=1000PEPEUSDT&interval=1m&limit=1440',{cache:'no-store'}); let data=await r.json(); if(Array.isArray(data))rebuildFromKlines(data);}catch(e){record('BOOTSTRAP','warning','bootstrap failed; using memory if available',{error:String(e)})}}
+function connectBinance(my=cycle){if(my!==cycle)return; if(binanceTries>=6){setStatus('socket feeds blocked · memory only'); record('FEED','danger','socket feeds blocked',{binanceTries}); return} binanceTries++; try{wsB=new WebSocket('wss://fstream.binance.com/ws/1000pepeusdt@ticker')}catch(e){record('FEED','warning','Binance socket constructor failed',{error:String(e)}); return} setSource('Binance fallback'); setStatus('connecting Binance fallback…'); record('FEED','info','connecting Binance fallback',{try:binanceTries}); let timeout=setTimeout(()=>{try{wsB.close()}catch(e){}},9000); wsB.onmessage=ev=>{if(my!==cycle)return; let m; try{m=JSON.parse(ev.data)}catch(e){return} if(m&&m.c){clearTimeout(timeout); setStatus('live · Binance fallback'); pushPrice(m.c)}}; wsB.onclose=()=>{clearTimeout(timeout); if(my===cycle&&Date.now()-lastLive>10000){record('FEED','warning','Binance socket closed; reconnect queued'); setTimeout(()=>connectBinance(my),1500)}}; wsB.onerror=()=>{record('FEED','warning','Binance socket error'); try{wsB.close()}catch(e){}}}
+function connectBingX(my=cycle){if(my!==cycle)return; if(bingxTries>=3){record('FEED','warning','BingX attempts exhausted; falling to Binance',{bingxTries}); connectBinance(my);return} bingxTries++; try{wsA=new WebSocket('wss://open-api-swap.bingx.com/swap-market'); wsA.binaryType='arraybuffer'}catch(e){record('FEED','warning','BingX socket constructor failed',{error:String(e)}); connectBinance(my);return} setSource('BingX'); setStatus('connecting BingX…'); record('FEED','info','connecting BingX',{try:bingxTries}); let timeout=setTimeout(()=>{try{wsA.close()}catch(e){}},9000); wsA.onopen=()=>{try{wsA.send(JSON.stringify({id:'papillon-p18-'+Date.now(),reqType:'sub',dataType:'1000PEPE-USDT@ticker'})); record('FEED','info','BingX subscription sent');}catch(e){record('FEED','warning','BingX subscribe failed',{error:String(e)})}}; wsA.onmessage=async ev=>{if(my!==cycle)return; let txt=await gunzip(ev.data); if(txt===null)return; if(txt==='Ping'){try{wsA.send('Pong')}catch(e){} return} let m; try{m=JSON.parse(txt)}catch(e){return} if(m&&m.ping){try{wsA.send(JSON.stringify({pong:m.ping}))}catch(e){} return} if(m&&m.data){let d=m.data, c=d.c||d.lastPrice||d.close||d.p; if(c){clearTimeout(timeout); setStatus('live · BingX'); pushPrice(c)}}}; wsA.onclose=()=>{clearTimeout(timeout); if(my===cycle&&Date.now()-lastLive>10000){record('FEED','warning','BingX socket closed; reconnect queued'); setTimeout(()=>connectBingX(my),1500)}}; wsA.onerror=()=>{record('FEED','warning','BingX socket error'); try{wsA.close()}catch(e){}}}
+async function sync(){cycle++; bingxTries=0; binanceTries=0; closeSockets(); setStatus('syncing feed ladder…'); log('manual/auto sync started','','OPERATOR_ACTION','info',{cycle}); if(!restore()) await bootstrap(); connectBingX(cycle); updateAll();}
+function getDayCandles(){const key=opInfo().key; return candles.filter(c=>opInfo(c.t).key===key);}
+function analyseWings(){const day=getDayCandles(); const wings=[]; let i=0; while(i<day.length){let start=day[i]; let endTime=start.t+WING_MIN*60000; let w=[]; let j=i; while(j<day.length && day[j].t<=endTime){w.push(day[j]); j++;} if(w.length>=20){let base=start.c; let hi=Math.max(...w.map(c=>c.h)); let lo=Math.min(...w.map(c=>c.l)); let up=Math.round((hi-base)/TICK); let dn=Math.round((base-lo)/TICK); let rng=Math.round((hi-lo)/TICK); if(Math.max(up,dn)>=WING_TICKS || rng>=WING_TICKS){let side=up>=dn?'UP':'DOWN'; let mirror=(up>=MIRROR_TICKS && dn>=MIRROR_TICKS); let chaos=(Math.max(up,dn)>=CHAOS_TICKS || rng>=CHAOS_TICKS); let credit=Math.max(0,Math.min(CREDIT_CAP,Math.max(up,dn,rng))); if(chaos)credit=Math.min(credit,300); let id=String(start.t)+'-'+side; wings.push({id,t:start.t,myt:mytStamp(start.t),opMinute:opInfo(start.t).minute,side,up,dn,rng,mirror,chaos,credit}); i=j; continue;}}
+ i++; }
+ return wings;}
+function rollingWings(wings){const now=Date.now(); return wings.filter(w=>now-w.t<=24*3600000);}
+function residualPoison(wings){if(!wings.length||!candles.length)return {on:false,text:'—'}; const w=wings[wings.length-1]; const after=candles.filter(c=>c.t>=w.t && c.t<=w.t+39*60000); if(after.length<2)return {on:false,text:'forming'}; const px=candles[candles.length-1].c; const start=after[0].c; const hi=Math.max(...after.map(c=>c.h)); const lo=Math.min(...after.map(c=>c.l)); if(w.side==='UP'){const retr=Math.round((hi-px)/TICK); return {on:retr>=175,text:retr>=175?`UP snapback ${retr}t`:'no snapback'};} else {const retr=Math.round((px-lo)/TICK); return {on:retr>=175,text:retr>=175?`DOWN snapback ${retr}t`:'no snapback'};}}
+function classify(wings){const op=opInfo(); const age=lastLive?Date.now()-lastLive:Infinity; if(age>STALE_MS)return 'FEED STALE · PAPER PAUSED'; if(candles.length<1600)return 'MEMORY BUILDING · PAPER ONLY'; const dayWings=wings; const mirrorCount=dayWings.filter(w=>w.mirror).length; const chaosCount=dayWings.filter(w=>w.chaos).length; const res=residualPoison(dayWings); if(dayWings.length===0 && op.minute>=960)return 'STAND ASIDE STRONG'; if(dayWings.length===0 && op.minute>=720)return 'STAND ASIDE WARNING'; if(dayWings.length>=2){if(mirrorCount>=2||chaosCount>=1||res.on)return 'THROTTLE STALK'; return 'SHADOW STALK HIGH FERTILITY';} if(dayWings.length>=1){if(mirrorCount>=1||chaosCount>=1||res.on)return 'THROTTLE STALK'; return 'STALK PERMITTED';} return 'OBSERVE / WAIT';}
+function renderWings(wings){const box=E('wingList'); box.innerHTML=''; wings.slice(-30).reverse().forEach(w=>{const d=document.createElement('div'); d.className='eventItem'; d.innerHTML='<span class="eventSide">'+w.side+'</span> · '+w.myt+' · credit '+w.credit+'t<br><span class="tiny">up '+w.up+'t · down '+w.dn+'t · range '+w.rng+'t · mirror '+(w.mirror?'YES':'no')+' · chaos '+(w.chaos?'YES':'no')+'</span>'; box.appendChild(d);});}
+function savePaperState(state,wings,dayCredit,rollCredit){try{localStorage.setItem(STATEKEY,JSON.stringify({version:'P18',savedAt:Date.now(),state,wings:wings.slice(-100),dayCredit,rollCredit,op:opInfo()}));}catch(e){}}
+function updateAll(){const op=opInfo(); const age=lastLive?Date.now()-lastLive:Infinity; const wings=analyseWings(); const roll=rollingWings(wings); const dayCredit=wings.reduce((s,w)=>s+w.credit,0); const rollCredit=roll.reduce((s,w)=>s+w.credit,0); const mirrorCount=wings.filter(w=>w.mirror).length; const chaosCount=wings.filter(w=>w.chaos).length; const res=residualPoison(wings); shadowState=classify(wings); E('shadowState').textContent=shadowState; E('shadowState').className='shadowState '+(shadowState.includes('STAND')?'orange':shadowState.includes('THROTTLE')||shadowState.includes('STALE')?'red':shadowState.includes('HIGH')?'green':''); E('candles').textContent=String(candles.length); E('wingCount').textContent=String(wings.length); E('dayCredit').textContent=dayCredit+'t / 1500t'; E('rollingCredit').textContent=rollCredit+'t / 1500t'; E('missionFill').style.width=Math.min(100,Math.round((rollCredit/MISSION)*100))+'%'; E('source').textContent=source; E('lastLive').textContent=lastLive?new Date(lastLive).toLocaleTimeString():'—'; E('stale').textContent=age<STALE_MS?'FRESH':'STALE / REPAIRING'; E('stale').className='val '+(age<STALE_MS?'green':'orange'); E('opDay').textContent=op.key; E('mytNow').textContent=op.myt; E('opMinute').textContent=String(op.minute); E('firstWing').textContent=wings[0]?wings[0].myt+' · '+wings[0].side:'—'; E('secondWing').textContent=wings[1]?wings[1].myt+' · '+wings[1].side:'—'; E('mirrorCount').textContent=String(mirrorCount); E('chaosCount').textContent=String(chaosCount); E('residualPoison').textContent=res.text; E('riskState').textContent=(mirrorCount||chaosCount||res.on)?'ACTIVE':'LOW'; E('riskState').className='metric '+((mirrorCount||chaosCount||res.on)?'orange':'green'); E('riskText').textContent='Mirror '+mirrorCount+' · Chaos '+chaosCount+' · Residual '+res.text; E('poisonState').textContent=(mirrorCount>=2||chaosCount||res.on)?'POISON WATCH':'CLEAR / LOW'; E('poisonState').className='badge '+((mirrorCount>=2||chaosCount||res.on)?'orange':'green'); E('reviewReady').textContent=(candles.length>=1600&&age<STALE_MS)?'Ready for paper-forward logging':'Building feed/memory evidence'; renderWings(wings); savePaperState(shadowState,wings,dayCredit,rollCredit); renderCaptureQuality();
+ if(prevShadowState!==shadowState){record('SHADOW_STATE',shadowState.includes('STAND')||shadowState.includes('THROTTLE')?'warning':'info','shadow state changed',{from:prevShadowState,to:shadowState,dayCredit,rollCredit,wings:wings.length,mirrorCount,chaosCount,residual:res.text}); prevShadowState=shadowState;}
+ wings.forEach(w=>{if(!lastWingIds.has(w.id)){lastWingIds.add(w.id); record('WING_EVENT',w.chaos||w.mirror?'warning':'info','paper wing completed',w); if(w.chaos)record('POISON_WARNING','warning','chaos wing detected',w); if(w.mirror)record('POISON_WARNING','warning','mirror wing detected',w);}});}
+function exportEvidence(){const stateRaw=localStorage.getItem(STATEKEY); let state=null; try{state=stateRaw?JSON.parse(stateRaw):null}catch(e){} const payload={version:'P20.2/P18-compatible',exportedAt:Date.now(),exportedAtMYT:mytStamp(),source,lastLive,candleCount:candles.length,shadowState,captureSession,quality:captureQuality(),state,records:memoryLog}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='papillon_p18_evidence_log_p202_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); record('OPERATOR_ACTION','info','P18 evidence exported',{records:memoryLog.length});}
+function exportCandles(){const payload={version:'P18',exportedAt:Date.now(),exportedAtMYT:mytStamp(),candles:candles.slice(-CAP)}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='papillon_p18_candles_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); record('OPERATOR_ACTION','info','P18 candles exported',{candles:candles.length});}
+
+function exportEvidenceBundle(){
+  const stateRaw=localStorage.getItem(STATEKEY); let state=null; try{state=stateRaw?JSON.parse(stateRaw):null}catch(e){}
+  const payload={version:'P20.2 evidence bundle',exportedAt:Date.now(),exportedAtMYT:mytStamp(),source,lastLive,candleCount:candles.length,shadowState,captureSession,quality:captureQuality(),state,records:memoryLog,candles:candles.slice(-CAP)};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='papillon_p18_p202_evidence_bundle_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); captureSession.lastBundleExport=Date.now(); saveCaptureSession(); record('OPERATOR_ACTION','info','P20.2 evidence bundle exported',{records:memoryLog.length,candles:candles.length,quality:captureQuality()});
+}
+E('syncBtn').onclick=sync; E('exportBtn').onclick=exportEvidence; E('exportCandlesBtn').onclick=exportCandles; E('bundleBtn').onclick=exportEvidenceBundle; E('checkpointBtn').onclick=()=>markCheckpoint('manual operator checkpoint'); E('clearLogBtn').onclick=()=>{memoryLog=[]; saveMemoryLog(); renderMemoryLog(); record('OPERATOR_ACTION','warning','memory log cleared by operator')}; E('clearBtn').onclick=()=>{localStorage.removeItem(KEY); localStorage.removeItem(STATEKEY); candles=[]; candleMap.clear(); priceStream=[]; lastLive=0; E('price').textContent='—'; log('candle memory cleared by operator','red','OPERATOR_ACTION','warning'); updateAll();};
+setInterval(()=>{updateAll(); if(lastLive&&Date.now()-lastLive>STALE_MS){log('feed stale; reopening bloodstream','orange','STALE_GUARD','warning',{ageMs:Date.now()-lastLive}); cycle++; closeSockets(); bingxTries=0; binanceTries=0; connectBingX(cycle)}},5000);
+setInterval(()=>{const wings=analyseWings(); const roll=rollingWings(wings); record('MISSION_SNAPSHOT','info','P18 paper-forward heartbeat',{wingsToday:wings.length,rollingWings:roll.length,dayCredit:wings.reduce((s,w)=>s+w.credit,0),rollingCredit:roll.reduce((s,w)=>s+w.credit,0),state:shadowState,quality:captureQuality()});},60000);
+setInterval(()=>{if(!captureSession)initCaptureSession(); if(Date.now()-(captureSession.lastCheckpoint||0)>15*60000)markCheckpoint('automatic 15m evidence checkpoint');},60000);
+['visibilitychange','pageshow','focus'].forEach(ev=>window.addEventListener(ev,()=>{if(document.visibilityState==='hidden'){record('BROWSER_LIFECYCLE','info',ev+' hidden/backgrounded'); persist(false); return;} if(!lastLive||Date.now()-lastLive>15000){log(ev+' resync','','BROWSER_LIFECYCLE','info',{event:ev}); sync();}else{record('BROWSER_LIFECYCLE','info',ev+' returned; feed fresh',{event:ev})}}));
+initCaptureSession(); restoreMemoryLog(); restore(); sync(); record('HARNESS','info','P20.2 evidence auto-capture harness booted',{session:captureSession.id});
+</script>
+</body>
+</html>
